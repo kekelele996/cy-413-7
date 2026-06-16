@@ -9,6 +9,7 @@ interface UserState {
   loadProfile: () => Promise<void>;
   loadReport: () => Promise<void>;
   updateProfile: (payload: Partial<User>) => Promise<void>;
+  updateReminder: (reminder_time: string | null, reminder_enabled: boolean) => Promise<void>;
 }
 
 export const useUserStore = create<UserState>((set) => ({
@@ -36,6 +37,13 @@ export const useUserStore = create<UserState>((set) => ({
   updateProfile: async (payload) => {
     const profile = await userApi.updateMe(payload);
     set({ profile });
+  },
+  updateReminder: async (reminder_time, reminder_enabled) => {
+    const profile = await userApi.updateMe({ reminder_time, reminder_enabled });
+    set((state) => ({
+      profile,
+      report: state.report ? { ...state.report, user: profile } : state.report,
+    }));
   },
 }));
 

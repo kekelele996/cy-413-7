@@ -46,3 +46,10 @@ class MoodTrendPoint(BaseModel):
     mood_level: float
     dominant_tag: str
 
+
+class MoodStreak(BaseModel):
+    current_streak: int
+    longest_streak: int
+    streak_broken: bool
+    today_recorded: bool
+

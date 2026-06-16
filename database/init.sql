@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS users (
   birth_date DATE,
   gender VARCHAR(32),
   role VARCHAR(32) NOT NULL DEFAULT 'member',
+  reminder_time TIME DEFAULT '21:00:00',
+  reminder_enabled BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

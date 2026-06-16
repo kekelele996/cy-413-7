@@ -9,6 +9,8 @@ export interface User {
   birth_date?: string | null;
   gender?: string | null;
   role: 'admin' | 'member' | 'guest';
+  reminder_time?: string | null;
+  reminder_enabled: boolean;
   created_at: string;
 }
 
@@ -92,5 +94,12 @@ export interface ProfileReport {
   mood_count: number;
   assessment_count: number;
   journal_count: number;
+}
+
+export interface MoodStreak {
+  current_streak: number;
+  longest_streak: number;
+  streak_broken: boolean;
+  today_recorded: boolean;
 }
 

@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date, datetime, time
 
 from pydantic import BaseModel, EmailStr, Field
 
@@ -25,11 +25,15 @@ class UserUpdate(BaseModel):
     avatar: str | None = None
     birth_date: date | None = None
     gender: str | None = None
+    reminder_time: time | None = None
+    reminder_enabled: bool | None = None
 
 
 class UserRead(UserBase):
     id: int
     role: str
+    reminder_time: time | None = None
+    reminder_enabled: bool = True
     created_at: datetime
 
     model_config = {"from_attributes": True}
